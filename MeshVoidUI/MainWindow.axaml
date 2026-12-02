@@ -1,0 +1,71 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local ="using:MeshVoidUI"
+        x:Class="MeshVoidUI.MainWindow"
+        Title="MeshVoid"
+        Width="900" Height="600"
+        MinWidth="600" MinHeight="400">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Border Grid.Row="0" Background="#222" Padding="10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <TextBlock Text="Ник: " Foreground="White" VerticalAlignment="Center"/>
+                <TextBox x:Name="NicknameBox" Width="120" Text="Anonymous"/>
+                <TextBlock Text="Порт: " Foreground="White" VerticalAlignment="Center"/>
+                <TextBox x:Name="PortBox" Width="80" Text="8889"/>
+                <TextBlock Text="Ping IP:" Foreground="White" VerticalAlignment="Center"/>
+                <TextBox x:Name="PingIpBox" Width="100" Watermark="IP"/>
+                <TextBox x:Name="PingPortBox" Width="50" Watermark="Port"/>
+                <Button x:Name="PingButton" Content="Ping/Punch"/>
+                <Button x:Name="StartButton" Content="Запустить"/>
+                <Button x:Name="PublishButton" Content="Publish ник"/>
+            </StackPanel>
+        </Border> 
+        
+        <Grid Grid.Row="1" ColumnDefinitions="200,*">
+            <Border Background="#1a1a1a" BorderBrush="#333" BorderThickness="0,0,1,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Контакты"
+                    Foreground="White" FontWeight="Bold"
+                    Margin="10" FontSize="14"/>
+                    <ListBox x:Name="ContactsList" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="local:ContactItem">
+                                <TextBlock Text="{Binding DisplayName}" Foreground="White"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>    
+                </DockPanel>
+            </Border>
+            
+            <Border Grid.Column="1" Background="#111">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" x:Name="ChatHeader"
+                               Text="Выберите контакт"
+                               Foreground="White" FontWeight="Bold"
+                               Margin="10" FontSize="14"/>
+                    <ScrollViewer x:Name ="ChatScrollViewer">
+                        <ItemsControl x:Name="ChatItemsControl" Margin="10">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="local:MessageItem">
+                                    <StackPanel Margin="0,4">
+                                        <TextBlock Text="{Binding Header}" Foreground="Gray" FontSize="11"/>
+                                        <TextBlock Text="{Binding Text}" Foreground="White" TextWrapping="Wrap" FontSize="14"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>    
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+        
+        <Border Grid.Row="2" Background="#222" Padding="10">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBox Grid.Column="0" x:Name="MessageBox"
+                         Watermark="Введите сообщение...."/>
+                <Button Grid.Column="1" x:Name="SendButton"
+                        Content="Отправить" Margin="10,0,0,0"/>
+            </Grid>
+        </Border>
+    </Grid>    
+</Window>
